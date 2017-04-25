@@ -22,7 +22,7 @@ You can, of course, suggest any change by a pull request, but we suggest that yo
 
 Coding conventions
 ------------------
-We follow the [Kotlin Coding Conventions](http://kotlinlang.org/docs/reference/coding-conventions.html) , except the indentation with is only 2 spaces.
+We follow the [Kotlin Coding Conventions](http://kotlinlang.org/docs/reference/coding-conventions.html) , except the indentation which is only 2 spaces.
 
 * Minimize mutability
 * Choose self-explanatory names
