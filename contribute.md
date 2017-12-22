@@ -14,7 +14,7 @@ Before [creating an issue](https://github.com/kotlintest/kotlintest/issues/new),
 
 Branching Model
 ---------------
-The development is done with relase branches. The features of a certain release are developed on a certain feature branch like “release/1.3”. When the features of a feature branch are released, the feature branch is merged into master and the feature branch is deleted.
+The development is done with release branches. The features of a certain release are developed on a certain feature branch like “release/1.3”. When the features of a feature branch are released, the feature branch is merged into master and the feature branch is deleted.
 
 Project members push directly to the release branch (or master branch) in the main repository. External contributors work on the according branch in their own clone and issue a pull request.
 
