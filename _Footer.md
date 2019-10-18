@@ -1,1 +1,1 @@
-[Documentation](https://github.com/kotlintest/kotlintest/wiki/Documentation)
+[Reference](https://github.com/kotlintest/kotlintest/wiki/Documentation)
