@@ -1,1 +1,0 @@
-[Reference Doc](https://github.com/kotlintest/kotlintest/wiki/Reference-Doc)
