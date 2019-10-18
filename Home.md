@@ -1,3 +1,2 @@
-[How to Contribute](contribute)
-
-[Reference Doc](Reference-Doc)
+- [How to Contribute](contribute)
+- [Reference Doc](Reference-Doc)
