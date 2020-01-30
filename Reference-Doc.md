@@ -103,9 +103,9 @@ Using the lambda expression avoids another level of indentation and looks neater
  
  All tests styles have a way to `setup` or `tear down` the tests in a similar way. You can execute a function before each test or after the whole class has completed, for example. Take a look at [Test Listeners](#listeners)
 
-[See an example](styles.md) of each testing style.
+[See an example](https://github.com/kotlintest/kotlintest/blob/master/doc/styles.md) of each testing style.
 
-Note: Test cases inside each spec will always run in a certain order (either in definition order, or in a random order, see [documentation](/doc/test_ordering.md#test-ordering) on test ordering).
+Note: Test cases inside each spec will always run in a certain order (either in definition order, or in a random order, see [documentation](https://github.com/kotlintest/kotlintest/blob/master/doc/test_ordering.md) on test ordering).
 
 
 
