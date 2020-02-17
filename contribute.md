@@ -4,13 +4,13 @@ How to  Contribute
 You can contribute in different ways:
 
 * pick up an issue and do the coding, preferably bugs over features
-* increase the test coverage of KotlinTest itself (but only for real logic)
+* increase the test coverage of Kotest itself (but only for real logic)
 * improve the documentation
 * report bugs
 * suggest new features and improvements
 * spread the word
 
-Before [creating an issue](https://github.com/kotlintest/kotlintest/issues/new), please make sure that there is no [existing issue](https://github.com/kotlintest/kotlintest/issues) with the same topic.
+Before [creating an issue](https://github.com/kotest/kotest/issues/new), please make sure that there is no [existing issue](https://github.com/kotest/kotest/issues) with the same topic.
 
 Branching Model
 ---------------
