@@ -1,20 +1,20 @@
-KotlinTest
+Kotest
 ==========
 
-[<img src="https://img.shields.io/maven-central/v/io.kotlintest/kotlintest-core.svg?label=latest%20release"/>](http://search.maven.org/#search|ga|1|kotlintest) [![GitHub license](https://img.shields.io/github/license/kotlintest/kotlintest.svg)]()
+[<img src="https://img.shields.io/maven-central/v/io.kotest/kotest-core.svg?label=latest%20release"/>](http://search.maven.org/#search|ga|1|kotest) [![GitHub license](https://img.shields.io/github/license/kotest/kotest.svg)]()
 
-This version of the document is for version 3.3+.
+This version of the document is for version 4.0+.
 For previous versions see [here](reference_3.2.md)
 
 How to use
 ----------
 
-KotlinTest is published to Maven Central so you can get the latest version from the little badge at the top of the readme.
+Kotest is published to Maven Central so you can get the latest version from the little badge at the top of the readme.
 
 #### Gradle
 
 To use in gradle, configure your build to use the [JUnit Platform](https://junit.org/junit5/docs/current/user-guide/#running-tests-build-gradle). For Gradle 4.6 and higher this is
- as simple as adding `useJUnitPlatform()` inside the `test` block and then adding the KotlinTest dependency.
+ as simple as adding `useJUnitPlatform()` inside the `test` block and then adding the Kotest dependency.
 
 ```groovy
 test {
@@ -22,7 +22,7 @@ test {
 }
 
 dependencies {
-  testImplementation 'io.kotlintest:kotlintest-runner-junit5:3.3.0'
+  testImplementation 'io.kotest:kotest-runner-junit5:4.0.0-BETA1'
 }
 ```
 
@@ -34,7 +34,7 @@ tasks.withType<Test> {
 }
 
 dependencies {
-  testImplementation("io.kotlintest:kotlintest-runner-junit5:3.3.0")
+  testImplementation("io.kotest:kotest-runner-junit5:4.0.0-BETA1")
 }
 ```
 
@@ -50,13 +50,13 @@ For maven you must configure the surefire plugin for junit tests.
 </plugin>
 ```
 
-And then add the KotlinTest JUnit5 runner to your build.
+And then add the Kotest JUnit5 runner to your build.
 
 ```xml
 <dependency>
-    <groupId>io.kotlintest</groupId>
-    <artifactId>kotlintest-runner-junit5</artifactId>
-    <version>3.3.0</version>
+    <groupId>io.kotest</groupId>
+    <artifactId>kotest-runner-junit5</artifactId>
+    <version>4.0.0-BETA1</version>
     <scope>test</scope>
 </dependency>
 ```
@@ -73,7 +73,7 @@ And then add the KotlinTest JUnit5 runner to your build.
 Testing Styles
 --------------
 
-KotlinTest is permissive in the way you can lay out tests, which it calls a testing _style_.
+Kotest is permissive in the way you can lay out tests, which it calls a testing _style_.
 There are [several styles](styles.md) to pick from. There is no functional difference between these -
  it is simply a matter of preference how you structure your tests. It is common to see several styles in one project.
 
@@ -103,9 +103,9 @@ Using the lambda expression avoids another level of indentation and looks neater
  
  All tests styles have a way to `setup` or `tear down` the tests in a similar way. You can execute a function before each test or after the whole class has completed, for example. Take a look at [Test Listeners](#listeners)
 
-[See an example](https://github.com/kotlintest/kotlintest/blob/master/doc/styles.md) of each testing style.
+[See an example](https://github.com/kotest/kotest/blob/master/doc/styles.md) of each testing style.
 
-Note: Test cases inside each spec will always run in a certain order (either in definition order, or in a random order, see [documentation](https://github.com/kotlintest/kotlintest/blob/master/doc/test_ordering.md) on test ordering).
+Note: Test cases inside each spec will always run in a certain order (either in definition order, or in a random order, see [documentation](https://github.com/Kotest/Kotest/blob/master/doc/test_ordering.md) on test ordering).
 
 
 
@@ -121,7 +121,7 @@ Matchers and Assertions
 --------
 
 Matchers are used to assert a variable or function should have a particular value.
-KotlinTest has over 100 built in matchers. Matchers can be used in two styles:
+Kotest has over 100 built in matchers. Matchers can be used in two styles:
 
 * Extension functions like `a.shouldBe(b)` or `a.shouldStartWith("foo")`
 * Infix functions like `a shouldBe b` or `a should startWith("foo")`
@@ -132,8 +132,8 @@ but some people may prefer the infix style as it is slightly cleaner.
 Matchers can be negated by using `shouldNot` instead of `should` for the infix style. For example, `a shouldNot startWith("boo")`.
 For the extension function style, each function has an equivalent negated version, for example, `a.shouldNotStartWith("boo")`.
 
-Matchers are available in the `kotlintest-assertions` module, which is usually added to the build
-when you add a KotlinTest test runner to your build (eg, `kotlintest-runner-junit5`). Of course, you could always add
+Matchers are available in the `Kotest-assertions` module, which is usually added to the build
+when you add a Kotest test runner to your build (eg, `Kotest-runner-junit5`). Of course, you could always add
 this to your build explicitly.
 
 The simplest matcher is that a value should be equal to something, eg: `x.shouldBe(y)`.
@@ -187,7 +187,7 @@ Soft Assertions
 
 Normally, assertions like `shouldBe` throw an exception when they fail.
 But sometimes you want to perform multiple assertions in a test, and
-would like to see all of the assertions that failed. KotlinTest provides
+would like to see all of the assertions that failed. Kotest provides
 the `assertSoftly` function for this purpose.
 
 ```kotlin
@@ -297,7 +297,7 @@ Listeners
 ---------
 
 It is a common requirement to run setup or teardown code before and after a test, or before and after all tests in a Spec class. Or sometimes
- before and after the entire project. For this KotlinTest provides the `TestListener` interface. Instances of this interface can be registered
+ before and after the entire project. For this Kotest provides the `TestListener` interface. Instances of this interface can be registered
  with a `Spec` class or project wide by using [ProjectConfig](#project-config).
 
  This interface contains several functions,
@@ -374,12 +374,12 @@ The full list of the functions in the `TestListener` interface is as follows:
 Project Config
 --------------
 
-KotlinTest is flexible and has many ways to configure tests.
+Kotest is flexible and has many ways to configure tests.
  Project-wide configuration is used by creating a special singleton object
- which is loaded at runtime by KotlinTest.
+ which is loaded at runtime by Kotest.
 
 To do this, create an object that is derived from `AbstractProjectConfig`, name this object `ProjectConfig`
-and place it in a package called `io.kotlintest.provided`. KotlinTest will detect it's presence and use any configuration
+and place it in a package called `io.Kotest.provided`. Kotest will detect it's presence and use any configuration
 defined there when executing tests.
 
 Some of the configuration available in `ProjectConfig` includes parallelism of tests, executing code before and after
@@ -393,7 +393,7 @@ To execute some logic before the very first test case and/or after the very last
 Example:
 
 ```kotlin
-package io.kotlintest.provided
+package io.Kotest.provided
 
 object ProjectConfig : AbstractProjectConfig() {
 
@@ -417,7 +417,7 @@ object ProjectConfig : AbstractProjectConfig() {
 
 ### Parallelism
 
-KotlinTest supports running specs in parallel to take advantage of modern cpus with several cores. To do this, override
+Kotest supports running specs in parallel to take advantage of modern cpus with several cores. To do this, override
  the `parallelism` function inside the project config.
 
 ```kotlin
@@ -441,7 +441,7 @@ Another type of extension that can be used inside `ProjectConfig` is the `Discov
  to allow customisation of the way spec classes are discovered and instantiated. There are two functions of interest that
  can be overridden.
 
-The first is `afterScan` which accepts a list of Spec classes that were discovered by KotlinTest during the _discovery_ phase
+The first is `afterScan` which accepts a list of Spec classes that were discovered by Kotest during the _discovery_ phase
  of the test engine. This function then returns a list of the classes that should actually be instantiated and executed. By
  overriding this function, you are able to filter which classes are used, or even add in extra classes not originally discovered.
 
@@ -467,13 +467,13 @@ Property-based Testing <a name="property-based"></a>
 
 ### Property Testing
 
-To automatically test your code with many combinations of values, you can allow KotlinTest to do the boilerplate
+To automatically test your code with many combinations of values, you can allow Kotest to do the boilerplate
 by using property testing with `generators`. You invoke `assertAll` or `assertNone` and pass in a lambda, where the lambda
 parameters are populated automatically with many different values. The lambda must specify explicitly the parameter
-types as KotlinTest will use those to determine what types of values to pass in.
+types as Kotest will use those to determine what types of values to pass in.
 
 For example, here is a property test that checks that for any two Strings, the length of `a + b`
-is the same as the length of `a` plus the length of `b`. In this example KotlinTest would
+is the same as the length of `a` plus the length of `b`. In this example Kotest would
 execute the test 1000 times for random String combinations.
 
 ```kotlin
@@ -595,7 +595,7 @@ types in the test function.
 
 In the above example, the `root` and `square` parameters are automatically inferrred to be integers.
 
-If there is an error for any particular input row, then the test will fail and KotlinTest will automatically
+If there is an error for any particular input row, then the test will fail and Kotest will automatically
 match up each input to the corresponding parameter names. For example, if we change the previous example to include the row `row(5,55)`
 then the test will be marked as a failure with the following erorr message.
 
@@ -748,7 +748,7 @@ You can use the same mechanism to run tests only under certain conditions.
 
 ### Focus
 
-KotlinTest supports isolating a single top level test by preceding the test name with `f:`.
+Kotest supports isolating a single top level test by preceding the test name with `f:`.
 Then only that test (and any subtests defined inside that scope) will be executed, with the rest being skipped.
 
 For example, in the following snippet only the middle test will be executed.
@@ -793,7 +793,7 @@ class BangExample : StringSpec({
 ```
 
 ### SkipTestException
-Sometimes you want to interrupt a test in runtime, as perhaps you don't know at compile-time if the test should be executed. For this, KotlinTest provides a way to interrupt it by throwing an exception: The `SkipTestException`.
+Sometimes you want to interrupt a test in runtime, as perhaps you don't know at compile-time if the test should be executed. For this, Kotest provides a way to interrupt it by throwing an exception: The `SkipTestException`.
 
 ```kotlin
 class SkipTestExceptionExample : StringSpec({
@@ -813,8 +813,8 @@ class SkipTestExceptionExample : StringSpec({
 Grouping Tests with Tags
 ------------------------
 
-Sometimes you don't want to run all tests and KotlinTest provides tags to be able to run only
-certain tests. Tags are objects inheriting from `io.kotlintest.Tag`.
+Sometimes you don't want to run all tests and Kotest provides tags to be able to run only
+certain tests. Tags are objects inheriting from `io.Kotest.Tag`.
 
 To group tests by operating system you could define the following tags:
 
@@ -826,7 +826,7 @@ object Windows: Tag()
 Test cases are marked with tags with the `config` function:
 
 ```kotlin
-import io.kotlintest.specs.StringSpec
+import io.Kotest.specs.StringSpec
 
 class MyTest : StringSpec() {
   init {
@@ -845,13 +845,13 @@ class MyTest : StringSpec() {
 }
 ```
 
-Then by invoking the test runner with a system property of `kotlintest.tags.include` and/or `kotlintest.tags.exclude`, you
+Then by invoking the test runner with a system property of `Kotest.tags.include` and/or `Kotest.tags.exclude`, you
 can control which tests are run:
 
-* If no `kotlintest.tags.include` and/or `kotlintest.tags.exclude` are specified, all tests (both tagged and untagged ones) are run.
-* If only `kotlintest.tags.include` are specified, only tests with that tag are run (untagged test are *not* run).
-* If only `kotlintest.tags.exclude` are specified, only tests without that tag are run (untagged tests *are* run).
-* If you provide more than one tag for `kotlintest.tags.include` or `kotlintest.tags.exclude`, a test case with at least one of the given tags is included/excluded.
+* If no `Kotest.tags.include` and/or `Kotest.tags.exclude` are specified, all tests (both tagged and untagged ones) are run.
+* If only `Kotest.tags.include` are specified, only tests with that tag are run (untagged test are *not* run).
+* If only `Kotest.tags.exclude` are specified, only tests without that tag are run (untagged tests *are* run).
+* If you provide more than one tag for `Kotest.tags.include` or `Kotest.tags.exclude`, a test case with at least one of the given tags is included/excluded.
 
 Provide the simple names of tag object (without package) when you run the tests.
 Please pay attention to the use of upper case and lower case! If two tag objects have the same simple name (in different name spaces) they are treated as the same tag.
@@ -860,11 +860,11 @@ Example: To run only test tagged with `Linux`, but not tagged with `Database`, y
 Gradle like this:
 
 ```
-gradle test -Dkotlintest.tags.include=Linux -Dkotlintest.tags.exclude=Database
+gradle test -DKotest.tags.include=Linux -DKotest.tags.exclude=Database
 ```
 
-If you use `kotlintest.tags.include` and `kotlintest.tags.exclude` in combination, only the tests tagged with a tag from
-`kotlintest.tags.include` but not tagged with a tag from `kotlintest.tags.exclude` are run. If you use only `kotlintest.tags.exclude`
+If you use `Kotest.tags.include` and `Kotest.tags.exclude` in combination, only the tests tagged with a tag from
+`Kotest.tags.include` but not tagged with a tag from `Kotest.tags.exclude` are run. If you use only `Kotest.tags.exclude`
 all tests but the tests tagged with the given tags are are run.
 
 Tags can also be included/excluded in runtime (for example, if you're running a project configuration instead of properties) through the `RuntimeTagExtension`:
@@ -901,15 +901,10 @@ val test by tasks.getting(Test::class) {
 This will guarantee that the system property is correctly read by the JVM
 
 
-
-
-
-
-
 Closing resource automatically
 --------------------------------------------
 
-You can let KotlinTest close resources automatically after all tests have been run:
+You can let Kotest close resources automatically after all tests have been run:
 
 ```kotlin
 class StringSpecExample : StringSpec() {
@@ -938,7 +933,7 @@ Futures
 -------
 
 When testing future based code, it's useful to have a test run as soon as a future has completed, rather than blocking and waiting.
-KotlinTest allows you to do this, by using the `whenReady(future, fn)` construct.
+Kotest allows you to do this, by using the `whenReady(future, fn)` construct.
 
 ```kotlin
 class MyTests : StringSpec({
@@ -954,14 +949,14 @@ class MyTests : StringSpec({
 
 
 
-Non-determinstic Tests
+Non-deterministic Tests
 ----------------------
 
 Sometimes you have to work with code that are non-deterministic in nature. This is never ideal, but if you have no choice then
-KotlinTest has this covered with two functions called `eventually` and `continually`.
+kotest has this covered with two functions called `eventually` and `continually`.
 
 Eventually will repeatedly run a code block either it either succeeds or the given duration has expired.
-Continually is kind of the opposite - it will repeatedly run a code block requiring that it suceeds every time until the given duration has expired.
+Continually is kind of the opposite - it will repeatedly run a code block requiring that it succeeds every time until the given duration has expired.
 
 See full docs [here](nondeterministic.md)
 
@@ -971,7 +966,7 @@ See full docs [here](nondeterministic.md)
 Extensions
 ----------
 
-KotlinTest provides you with several extensions and listeners to test execution out of the box.
+Kotest provides you with several extensions and listeners to test execution out of the box.
  
 Some of them provide unique integrations with external systems, such as [Spring Boot](extensions.md#Spring) and [Arrow](extensions.md#Arrow). 
 Some others provides helpers to tricky System Testing situations, such as `System Environment`, `System Properties`, `System Exit` and `System Security Manager`.
